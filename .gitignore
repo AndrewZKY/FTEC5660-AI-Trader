@@ -118,4 +118,7 @@ test_*.py
 /data/*_test_agent/
 *__test*
 *_test.json
-*_backup_*
+*_backup_*.env
+data/agent_data/
+__pycache__/
+*.pyc
