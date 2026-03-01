@@ -20,6 +20,7 @@ from langchain_core.utils.function_calling import convert_to_openai_tool
 from langchain_mcp_adapters.client import MultiServerMCPClient
 from langchain_openai import ChatOpenAI
 
+
 # Best-effort import for a console/stdout callback handler across LangChain versions
 try:  # langchain <=0.1 style
     from langchain.callbacks.stdout import StdOutCallbackHandler as _ConsoleHandler  # type: ignore
@@ -319,7 +320,7 @@ class BaseAgent:
             },
             "search": {
                 "transport": "streamable_http",
-                "url": f"http://localhost:{os.getenv('SEARCH_HTTP_PORT', '8004')}/mcp",
+                "url": f"http://localhost:{os.getenv('SEARCH_HTTP_PORT', '8001')}/mcp",
             },
             "trade": {
                 "transport": "streamable_http",
@@ -422,6 +423,7 @@ class BaseAgent:
 
     async def _ainvoke_with_retry(self, message: List[Dict[str, str]]) -> Any:
         """Agent invocation with retry"""
+        
         for attempt in range(1, self.max_retries + 1):
             try:
                 if self.verbose:
@@ -587,14 +589,14 @@ class BaseAgent:
                     if max_date is None:
                         max_date = current_date
                     else:
-                        current_date_obj = datetime.strptime(current_date, "%Y-%m-%d")
-                        max_date_obj = datetime.strptime(max_date, "%Y-%m-%d")
+                        current_date_obj = datetime.strptime(current_date.split(" ")[0], "%Y-%m-%d")
+                        max_date_obj = datetime.strptime(max_date.split(" ")[0], "%Y-%m-%d")
                         if current_date_obj > max_date_obj:
                             max_date = current_date
 
         # Check if new dates need to be processed
-        max_date_obj = datetime.strptime(max_date, "%Y-%m-%d")
-        end_date_obj = datetime.strptime(end_date, "%Y-%m-%d")
+        max_date_obj = datetime.strptime(max_date.split(" ")[0], "%Y-%m-%d")
+        end_date_obj = datetime.strptime(end_date.split(" ")[0], "%Y-%m-%d")
 
         if end_date_obj <= max_date_obj:
             return []

@@ -331,5 +331,5 @@ if __name__ == "__main__":
     # print(new_result)
     # new_result = sell_crypto("BTC-USDT", 0.05)
     # print(new_result)
-    port = int(os.getenv("CRYPTO_HTTP_PORT", "8014"))
+    port = int(os.getenv("CRYPTO_HTTP_PORT", "8005"))
     mcp.run(transport="streamable-http", port=port)
